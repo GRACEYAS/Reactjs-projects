@@ -21,6 +21,9 @@ function Cart({ cart, setCart }) {
         total + Number(item.price) * (item.quantity || 1)
     ), 0);
 
+    const discount = totalAmount * 0.10;
+    const finalAmount = totalAmount - discount;
+
     const increaseQuantity = (item) => {
         const updatedCart = cart.map((cartItem) => cartItem.id === item.id ?
             { ...cartItem, quantity: (cartItem.quantity || 1) + 1 } : cartItem);
@@ -44,7 +47,7 @@ function Cart({ cart, setCart }) {
                     {
                         cart.length > 0 ? (
                             cart.map((item) => (
-                                <div className='flex justify-around items-center gap-4 mt-2 mb-2 border border-gray-300 h-25 w-[600px] bg-white rounded-md cursor-pointer transition duration-300 ease-in hover:scale-105' key={item.id}>
+                                <div className='flex justify-around items-center gap-4 mt-2 mb-2 border border-gray-300 h-25 md:w-[600px] bg-white rounded-md cursor-pointer' key={item.id}>
                                     <div className='flex justify-between'>
                                         <img className='h-20 w-20 object-contain' src={item.image} />
                                         <div className='flex flex-col justify-center ml-6'>
@@ -69,8 +72,14 @@ function Cart({ cart, setCart }) {
                 </div>
                 {
                     cart.length > 0 ? (
-                        <div className='text-white font-Poppins mt-12 mb-8'>
-                            <p>The total amount is : <span className='text-green-800 text-bold bg-white p-2 rounded'>{totalAmount}$</span></p>
+                        <div className='text-white font-Poppins mt-12 mb-8 '>
+                            <p className='mb-4'>The total amount is : <span className='text-green-800 text-bold bg-white p-2 rounded'>{totalAmount}$</span></p>
+                            <div className='flex gap-2 mb-4 justifu-center items-center'>
+                             Discount:
+                             <span className='text-yellow-500 '>10% OFF</span>
+                             <span className='bg-white p-2 text-green-900 rounded'>{discount}$</span>
+                            </div>
+                            <p className='mb-4' >Final Amount: <span className='text-blue-600 bg-white p-2 rounded font-bold cursor-pointer hover:bg-green-300'>{finalAmount}$</span></p>
                             <div className='flex mt-8'>
                                 <button className='bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded cursor-pointer'>Buy now</button>
                                 <Link to='/'><button className='bg-blue-700 hover:bg-blue-600 text-white py-2 px-4 rounded cursor-pointer ml-4'>Continue shopping</button></Link>

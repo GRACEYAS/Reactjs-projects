@@ -157,9 +157,17 @@ function App() {
                   <Link to='/login'> <button className='bg-gray-800 hover:bg-gray-700 px-3 py-2 text-white rounded cursor-pointer'>Login</button></Link>
                   <div className="relative group">
                     <Link to="/cart">
-                      <span className="cursor-pointer">
-                        <ShoppingBagIcon />
-                      </span>
+                      <div className="relative">
+                        <span className="cursor-pointer">
+                          <ShoppingBagIcon />
+                        </span>
+
+                        {cart.length > 0 && (
+                          <span className="absolute -top-2 -right-2 bg-yellow-500 text-white text-xs px-1.5 py-0.5 rounded-full">
+                            {cart.length}
+                          </span>
+                        )}
+                      </div>
                     </Link>
 
                     <div className="absolute right-0 mt-3 w-64 bg-white shadow-lg rounded p-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition duration-300 z-50">
